@@ -1,0 +1,152 @@
+/* 1. Paleta de Colores Yoga (Naturaleza y Calma) */
+:root {
+  --bg-app: #f4f7f5;          /* Gris verdoso muy claro (Zen) */
+  --bg-card: #ffffff;
+  --text-main: #2d3e33;       /* Verde bosque muy oscuro */
+  --text-muted: #6b7c71;
+  --accent-color: #7c9082;    /* Verde Salvia (Relajante) */
+  --accent-hover: #5d6e62;
+  --border-color: #e2e9e4;
+  --sidebar-width: 260px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] {
+  --bg-app: #1a1f1c;          /* Negro verdoso profundo */
+  --bg-card: #242b27;
+  --text-main: #e8eee9;
+  --text-muted: #94a399;
+  --accent-color: #a3b8aa;    /* Salvia claro */
+  --accent-hover: #c2d1c8;
+  --border-color: #323d36;
+}
+
+/* 2. Reset y Tipografía */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Quicksand', 'Inter', sans-serif; /* Quicksand es más orgánica para Yoga */
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  transition: all 0.3s ease;
+}
+
+/* 3. Layout Principal */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 4. Sidebar Estilizado */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  padding: 2rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.02);
+}
+
+.sidebar-logo {
+  font-weight: 700;
+  color: var(--accent-color);
+  letter-spacing: 1px;
+}
+
+.sidebar li {
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+  list-style: none;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estado hover y Activo para la navegación */
+.sidebar li:hover {
+  background: var(--bg-app);
+  color: var(--accent-color);
+  transform: translateX(5px);
+}
+
+/* 5. Header */
+.header {
+  padding: 1.5rem 2.5rem;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* 6. Contenedor de Contenido y Animación */
+.widgets-container {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  width: 100%;
+  animation: slideIn 0.5s ease-out; /* Animación al cambiar de pestaña */
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 7. Cards Zen */
+.compound-card {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 24px; /* Bordes más redondeados y suaves */
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+.card-title {
+  margin-bottom: 1.5rem;
+  color: var(--accent-color);
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 8. Botones UI */
+.btn-theme {
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-app);
+  color: var(--text-main);
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-theme:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
